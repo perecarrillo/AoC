@@ -85,9 +85,11 @@ function findindices2d(map, item)
     for (x, line) in enumerate(map)
         if item in line
             i = x
-            j = findall(==(item), line)[1]
+            js = findall(==(item), line)
 
-            push!(positions, (i, j))
+            for j in js
+                push!(positions, (i, j))
+            end
         end
     end
 
