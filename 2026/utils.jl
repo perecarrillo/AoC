@@ -121,3 +121,17 @@ function swapnpop!(a::AbstractArray, n::Int)
     a[n] = a[end]
     pop!(a)
  end
+
+
+"""
+    addorpush!(dict::Dict{Any, Vector}, key::Any, value::Any)
+
+In a dictionary of vectors, pushes value to dict[key] if it existed, otherwise creates a new entry dict[key] = [value]
+"""
+function addorpush!(dict, key, value)
+    if key in keys(dict)
+        push!(dict[key], value)
+    else
+        dict[key] = [value]
+    end
+end
